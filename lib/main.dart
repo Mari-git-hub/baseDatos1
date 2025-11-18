@@ -1,9 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'firebase_config.dart';
 import 'firestone_service.dart';
+import 'login_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,8 +17,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Notas con Firebase',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.deepPurple),
-      home: const NotesPage(),
+      home: const LoginPage(), // Pantalla inicial de login
     );
   }
 }
@@ -130,8 +131,9 @@ class _NotesPageState extends State<NotesPage> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 final notes = snapshot.data!.docs;
-                if (notes.isEmpty)
+                if (notes.isEmpty) {
                   return const Center(child: Text('Sin notas aún'));
+                }
 
                 return ListView.builder(
                   itemCount: notes.length,
